@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingliz tili · Kartochkalar</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: auto;
+      max-width: 680px;
+      padding: clamp(20px, 6vh, 64px) 17px;
+      background: #f5f4ed;
+      color: #163735;
+      font: 16px/1.4 system-ui, sans-serif;
+    }
+    header {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: clamp(24px, 6vw, 40px) clamp(18px, 5vw, 36px);
+      border-radius: 26px;
+      background: #153f3c;
+      color: white;
+      box-shadow: 0 6px #cddbd0;
+    }
+    header svg {
+      position: absolute;
+      z-index: -1;
+      width: 40%;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .subject {
+      color: #b6ecd2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    h1 {
+      margin: 10px 0 14px;
+      font: 600 clamp(26px, 7.4vw, 50px)/1.1 Georgia, serif;
+      letter-spacing: -.03em;
+    }
+    p { margin: 0; font-size: clamp(13px, 3.2vw, 16px); }
+    h2 { font-size: 19px; margin: 36px 0 16px; }
+    nav { display: grid; gap: 12px; }
+    a {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px 16px 16px;
+      border-radius: 18px;
+      color: inherit;
+      background: white;
+      box-shadow: 0 2px #e1e5dc;
+      text-decoration: none;
+      font-weight: 650;
+    }
+    a:hover, a:focus-visible { outline: 2px solid #238465; }
+    a:active { background: #f0f9f3; }
+    a::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border: solid #53726b;
+      border-width: 2px 2px 0 0;
+      transform: rotate(45deg);
+    }
+    .number {
+      flex: none;
+      width: 46px;
+      line-height: 46px;
+      border-radius: 13px;
+      text-align: center;
+      background: #d8efdf;
+      color: #16644c;
+      font-weight: 750;
+    }
+    .vocabulary { background: #eae4fa; color: #60478b; }
+    .phrase { background: #fce9c0; color: #855322; }
+    .count {
+      margin-left: auto;
+      color: #526c65;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      a {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 2px 12px;
+        padding: 13px 18px 13px 12px;
+      }
+      .number { grid-row: 1 / 3; }
+      .count { margin: 0; font-size: 13px; }
+      a::after { grid-area: 1 / 3 / 3 / 4; }
+    }
+    @media (max-width: 400px) {
+      header svg { width: 33%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="subject">INGLIZ TILI</div>
+      <h1>Kartochkalar</h1>
+      <p>5 ta to‘plam &nbsp;·&nbsp; 84 ta kartochka</p>
+      <svg aria-hidden="true" viewBox="0 0 250 210" fill="none">
+        <g stroke="#b6ecd2" opacity=".12">
+          <circle cx="199" cy="116" r="110"/>
+          <circle cx="199" cy="116" r="135"/>
+          <circle cx="199" cy="116" r="160"/>
+        </g>
+        <rect x="51" y="47" width="95" height="122" rx="12" fill="#8dd7b4" transform="rotate(-18 98 108)"/>
+        <rect x="76" y="44" width="95" height="122" rx="12" fill="#f7cc7e" transform="rotate(-4 123 105)"/>
+        <g transform="rotate(12 142 111)">
+          <rect x="94" y="50" width="95" height="122" rx="12" fill="#fffaf0"/>
+          <text x="141" y="123" text-anchor="middle" font-family="Georgia,serif" font-size="46" font-weight="bold" fill="#153f3c">Aa</text>
+          <path d="M117 139h49" stroke="#8dd7b4" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <path d="M199 24q1 13 14 14-13 1-14 14-1-13-14-14 13-1 14-14M40 140q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10" fill="#f7dfaa"/>
+      </svg>
+    </header>
+    <h2 id="decks">To‘plamni tanlang</h2>
+    <nav aria-labelledby="decks">
+      <a href="01_Asosiy.html">
+        <span class="number">01</span> Asosiy so‘zlar · 1
+        <span class="count">5 ta kartochka</span>
+      </a>
+      <a href="02_Asosiy.html">
+        <span class="number">02</span> Asosiy so‘zlar · 2
+        <span class="count">5 ta kartochka</span>
+      </a>
+      <a href="03_Lugat.html">
+        <span class="number vocabulary">03</span> So‘z oilalari va sinonimlar
+        <span class="count">30 ta kartochka</span>
+      </a>
+      <a href="04_Birikmalar.html">
+        <span class="number phrase">04</span> Birikmalar · 1
+        <span class="count">21 ta kartochka</span>
+      </a>
+      <a href="05_Birikmalar.html">
+        <span class="number phrase">05</span> Birikmalar · 2
+        <span class="count">23 ta kartochka</span>
+      </a>
+    </nav>
+  </main>
+</body>
+</html>
