@@ -1,0 +1,32 @@
+<!doctype html><html lang=uz><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Birikmalar · 1</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f5f4ed;color:#163735;font:16px system-ui;max-width:610px;padding:5vh 17px}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{font-weight:750;font-size:18px}button{background:none;font:600 15px system-ui;border:none;color:inherit;cursor:pointer;border-radius:16px;padding:13px 8px}button:hover{filter:brightness(.94)}button:disabled{opacity:.35}progress{width:100%;height:7px;appearance:none;margin:18px 0 24px}progress::-webkit-progress-bar{background:#dcdfd6;border-radius:9px}progress::-webkit-progress-value{background:#238465;border-radius:9px}#card{background:radial-gradient(circle at 97% 0%,#ffffff10 0 15%,transparent 15% 19%,#ffffff0a 19% 23%,transparent 23%),#153f3c;color:white;width:100%;min-height:clamp(315px,48vh,420px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 18px;border-radius:27px;box-shadow:0 8px 0 #cddbd0;overflow-wrap:anywhere}#card.back{background:#fff;color:#163735}small{letter-spacing:2px;font-size:11px;color:#b6ecd2}.back small{color:#207960}strong{display:block;font:600 clamp(32px,7vw,52px)/1.13 Georgia}em{display:block;font:500 20px system-ui;margin:20px auto 0;max-width:390px;color:#18684e}em small{display:block;margin-bottom:6px}nav{margin:28px 0 10px}nav button{flex:1;background:#f7dfaa;padding:17px 4px}#yes{background:#167256;color:white}footer,footer button{font-size:13px;color:#45625c} [hidden]{display:none!important}
+</style>
+<header>Birikmalar · 1 <span id=count></span></header><progress id=bar></progress>
+<button id=card><small id=side></small><span><strong id=word></strong><em id=easy></em></span><span id=hint></span></button>
+<nav id=actions><button id=no>↻ Takrorlayman</button><button id=yes>✓ Bilaman →</button></nav>
+<footer><button id=undo>← Ortga</button><span id=score></span><button id=reset>Boshidan</button></footer>
+<script>
+const data=[["impress someone", "kimnidir qoyil qoldirmoq", "make someone admire you"], ["make a good impression", "yaxshi taassurot qoldirmoq", "make people think well of you"], ["deeply impressed", "juda qattiq ta’sirlangan", "really amazed"], ["face your fears", "qo‘rquvlaringga yuzlan", "face what scares you"], ["overcome fears", "qo‘rquvlarni yengmoq", "stop being afraid"], ["fear of failure", "muvaffaqiyatsizlikdan qo‘rqish", "fear of doing badly"], ["without fear", "qo‘rqmasdan", "bravely"], ["brace yourself", "o‘zingni tayyorla", "get ready"], ["brace for something", "biror qiyinchilikka tayyorlanmoq", "get ready for something hard"], ["brace for impact", "zarbaga tayyorlanmoq", "get ready for a hit"], ["knee brace", "tizza uchun tayanch moslamasi", "knee support"], ["mystical world", "sirli dunyo", "magical world"], ["spiritual realm", "ruhiy olam", "world of the spirit"], ["unknown realm", "noma’lum olam", "a world we don’t know"], ["fantasy realms", "xayoliy olamlar", "made-up worlds"], ["in the realm of science", "fan sohasida", "in science"], ["striking difference", "yaqqol farq", "a clear difference"], ["striking appearance", "e’tiborni tortadigan ko‘rinish", "a look people notice"], ["striking design", "ko‘zga tashlanadigan dizayn", "a design people notice"], ["striking feature", "ajralib turadigan xususiyat", "a detail you notice"], ["striking example", "yorqin misol", "a very clear example"]],$=id=>document.getElementById(id);
+let q=[],review=[],historyList=[],back=false;
+function start(){q=data.slice();review=[];historyList=[];back=false;draw()}
+function draw(){
+let n=data.length-q.length-review.length,done=!q.length;
+$('bar').max=data.length;$('bar').value=n;
+$('count').textContent=done?'✓':(data.length-q.length+1)+' / '+data.length;
+$('undo').disabled=!historyList.length;$('actions').hidden=done;
+$('score').textContent='Bildim '+n+' · Takror '+review.length;
+$('card').className=back?'back':'';
+$('side').textContent=done?'NATIJA':back?'O‘ZBEKCHA':'ENGLISH';
+$('word').textContent=done?(review.length?review.length+' ta so‘z qoldi':'Hammasini bildim!'):q[0][+back];
+$('easy').innerHTML=back?'<small>SODDAROQ INGLIZCHA</small>'+q[0][2]:'';
+$('hint').textContent=done?(review.length?'Bosib, qolganlarini takrorla ↻':'Yana boshlash ↻'):back?'↶ Inglizchasini ko‘r':'↻ Bosib, tarjimani ko‘r';
+}
+$('card').onclick=()=>{if(!q.length){if(!review.length)return start();q=review;review=[];historyList=[]}else back=!back;draw()};
+function mark(known){if(!q.length)return;historyList.push([q.slice(),review.slice()]);let w=q.shift();if(!known)review.push(w);back=false;draw()}
+$('yes').onclick=()=>mark(true);$('no').onclick=()=>mark(false);
+$('undo').onclick=()=>{[q,review]=historyList.pop();back=false;draw()};
+$('reset').onclick=start;
+document.onkeydown=e=>{if(e.repeat)return;if(e.code==='Space'){e.preventDefault();$('card').click()}if(e.key==='ArrowRight')mark(true);if(e.key==='ArrowLeft')mark(false)};
+start()
+</script></html>
